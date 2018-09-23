@@ -122,8 +122,12 @@ Build tcpser, then run it with the following command:
 sudo tcpser -s 115200 -d /dev/ttyUSB0 -l4 -i '&K0' -n "30624700=127.0.0.1:4074"
 ```
 
-`-s 115200` - Connection speed, up to 921600bps
+`-s 115200` - Connection speed, up to 921600bps.
+
 `-d /dev/ttyUSB0` - Device file for your USB to TTL adapter
+
 `-l4` - Debug level 4, for something to look at :)
+
 `-i '&K0'` - Disable flow control
+
 `-n "30624700=127.0.0.1:4074"` - Phone book, which is a list of pseudo phone numbers to dial. So when we dial 30624700, 127.0.0.1:4074 will be connected.
