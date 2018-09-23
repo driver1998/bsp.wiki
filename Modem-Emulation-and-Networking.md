@@ -23,8 +23,11 @@ sudo chmod a+s /usr/sbin/pppd
 ```
 
 2.Configure pppd by editing the following files:
+
 Here your Linux box will be 192.168.100.1, and RPi will be 192.168.100.2.
+
 And we assume your DNS is 192.168.1.1.
+
 **/etc/ppp/options**
 ```
 # We will be doing PPP over Telnet - disable serial control.
