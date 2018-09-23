@@ -137,4 +137,8 @@ Grab `WINDOWS\Inf\mdmgen.inf` from a AMD64 Windows build with the same build num
 
 Open Device Manager, select Action - Install Legacy Hardware and Install "Standard 33600 bps Modem"
 
-Run `rasphone.exe`, add a dial up (PPP, not PPPoE for Broadband) connection with the phone number `30624700`, empty username and password, but don't connect first.
+Run `rasphone.exe`, add a dial up (PPP, not PPPoE for Broadband) connection with the phone number `30624700`, empty username and password, but don't connect for now.
+
+Click Properties in the RASPHONE window, then click Options in the opened dialog, select 115200bps speed, disable hardware flow control, error control and compression.
+
+Then try to dial to your Linux box, if everything works, you should be connected to the Internet.
