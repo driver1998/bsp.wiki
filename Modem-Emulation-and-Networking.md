@@ -61,8 +61,11 @@ noipx
 ```
 
 3.Configure a telnet server for PPP-over-telnet
+
 Here we'll create a special user ppp, and replace its shell with pppd. 
+
 And we'll configure telnetd so that when we telnet to the service, it will automatically log in as ppp.
+
 That way when we "dial into" the Linux box, pppd will start up smoothly for the rest of the things.
 
 Create **/etc/xinetd.d/pppd** for the telnet server.
