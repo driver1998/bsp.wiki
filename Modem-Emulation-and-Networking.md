@@ -131,3 +131,7 @@ sudo tcpser -s 115200 -d /dev/ttyUSB0 -l4 -i '&K0' -n "30624700=127.0.0.1:4074"
 `-i '&K0'` - Disable flow control
 
 `-n "30624700=127.0.0.1:4074"` - Phone book, which is a list of pseudo phone numbers to dial. So when we dial 30624700, 127.0.0.1:4074 will be connected.
+
+# Modem Installation and Settings in WoA
+Grab `WINDOWS\Inf\mdmgen.inf` from a AMD64 Windows build with the same build number, and replace any `amd64` reference in it with `arm64`, then copy it to your WoA install.
+Open Device Manager, select Action - Install Legacy Hardware and Install "Standard 33600 bps Modem"
