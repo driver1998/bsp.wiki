@@ -13,3 +13,91 @@ MiniUART is now useable on WoA, you can get the drivers (pi_miniuart.sys) in thi
 You can use tools like putty on each end. (ARM64 putty build is available on XDA)
 
 The following instructions is based on [the PiModem Project](http://podsix.org/articles/pimodem/).
+
+# Set up a PPP-over-Telnet service
+tcpser connects to a telnet server when "dialing" into a remote system, so we need to set up a PPP-over-Telnet service in order to connect to Internet.
+
+1.Install pppd and set the setuid bit, which allows it to run as root.
+```
+sudo chmod a+s /usr/sbin/pppd
+```
+
+2.Configure pppd by editing the following files:
+Here your Linux box will be 192.168.100.1, and RPi will be 192.168.100.2.
+And we assume your DNS is 192.168.1.1.
+**/etc/ppp/options**
+```
+# We will be doing PPP over Telnet - disable serial control.
+local
+
+# Terminate connection if remote side stops responding.
+lcp-echo-interval 30
+lcp-echo-failure 4
+
+# Debug adds a lot of detail into the system logs regarding PPP negotiation.
+# This is helpful in debugging client issues.
+debug
+
+# IP addresses to use in local:remote format.  We use NAT to share
+# the Wi-Fi connection, make sure these are outside of your real subnet.
+192.168.100.1:192.168.100.2
+
+# DNS server for Windows clients.
+ms-dns 192.168.1.1
+
+# Other sensible options
+asyncmap 0
+passive
+noipx
+```
+
+**/etc/ppp/pap-secrets**
+```
+# Allow any username/password
+*	*	""	*
+```
+
+3.Configure a telnet server for PPP-over-telnet
+Here we'll create a special user ppp, and replace its shell with pppd. 
+And we'll configure telnetd so that when we telnet to the service, it will automatically log in as ppp.
+That way when we "dial into" the Linux box, pppd will start up smoothly for the rest of the things.
+
+Create **/etc/xinetd.d/pppd** for the telnet server.
+```
+service pppd
+{
+    type = UNLISTED
+    flags  = REUSE
+    socket_type = stream
+    wait  = no
+    user  = root
+    server  = /usr/sbin/in.telnetd
+    server_args = -h -L /usr/local/bin/ppplogin
+    disable  = no
+    bind  = 127.0.0.1
+    port = 4074
+}
+```
+
+And the script **/usr/local/bin/ppplogin** that the telnet server runs when connected.
+```
+#!/bin/bash
+/bin/login -f ppp
+```
+
+Set the executable bit of ppplogin, and create the ppp user.
+```
+sudo chmod +x /usr/local/bin/ppplogin
+sudo useradd -m ppp
+sudo usermod -aG dip ppp
+sudo usermod -s /usr/sbin/pppd ppp
+sudo touch /home/ppp/.hushlogin
+```
+
+Enable and restart xinetd, so the telnet server will be up.
+```
+sudo systemctl enable xinetd
+sudo systemctl restart xinetd
+```
+
+Now when we telnet to 127.0.0.1:4074, pppd will show up for the rest of the connection process.
