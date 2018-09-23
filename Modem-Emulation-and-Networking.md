@@ -134,4 +134,7 @@ sudo tcpser -s 115200 -d /dev/ttyUSB0 -l4 -i '&K0' -n "30624700=127.0.0.1:4074"
 
 # Modem Installation and Settings in WoA
 Grab `WINDOWS\Inf\mdmgen.inf` from a AMD64 Windows build with the same build number, and replace any `amd64` reference in it with `arm64`, then copy it to your WoA install.
+
 Open Device Manager, select Action - Install Legacy Hardware and Install "Standard 33600 bps Modem"
+
+Run `rasphone.exe`, add a dial up (PPP, not PPPoE for Broadband) connection with the phone number `30624700`, empty username and password, but don't connect first.
