@@ -101,3 +101,29 @@ sudo systemctl restart xinetd
 ```
 
 Now when we telnet to 127.0.0.1:4074, pppd will show up for the rest of the connection process.
+
+# Set up NAT and routing for Internet access
+Here we assume your network card to Internet is eth0.
+
+First, enable IPv4 forwarding with the following command.
+```
+sudo sh -c "echo 1 > /proc/sys/net/ipv4/ip_forward"
+```
+
+Then enable NAT for your RPi.
+```
+iptables -t nat -A POSTROUTING –o eth0 –s 192.168.100.0/24 –j MASQUERADE
+```
+
+# Finally, Set up tcpser for modem emulation
+
+Build tcpser, then run it with the following command:
+```
+sudo tcpser -s 115200 -d /dev/ttyUSB0 -l4 -i '&K0' -n "30624700=127.0.0.1:4074"
+```
+
+`-s 115200` - Connection speed, up to 921600bps
+`-d /dev/ttyUSB0` - Device file for your USB to TTL adapter
+`-l4` - Debug level 4, for something to look at :)
+`-i '&K0'` - Disable flow control
+`-n "30624700=127.0.0.1:4074"` - Phone book, which is a list of pseudo phone numbers to dial. So when we dial 30624700, 127.0.0.1:4074 will be connected.
