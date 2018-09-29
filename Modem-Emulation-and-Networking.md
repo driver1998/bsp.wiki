@@ -19,7 +19,7 @@ tcpser connects to a telnet server when "dialing" into a remote system, so we ne
 
 1.Install pppd and set the setuid bit, which allows it to run as root.
 ```
-sudo chmod a+s /usr/sbin/pppd
+$ sudo chmod a+s /usr/sbin/pppd
 ```
 
 2.Configure pppd by editing the following files:
@@ -86,18 +86,18 @@ service pppd
 ```
 
 And the script **/usr/local/bin/ppplogin** that the telnet server runs when connected.
-```
+```sh
 #!/bin/bash
 /bin/login -f ppp
 ```
 
 Set the executable bit of ppplogin, and create the ppp user.
 ```
-sudo chmod +x /usr/local/bin/ppplogin
-sudo useradd -m ppp
-sudo usermod -aG dip ppp
-sudo usermod -s /usr/sbin/pppd ppp
-sudo touch /home/ppp/.hushlogin
+$ sudo chmod +x /usr/local/bin/ppplogin
+$ sudo useradd -m ppp
+$ sudo usermod -aG dip ppp
+$ sudo usermod -s /usr/sbin/pppd ppp
+$ sudo touch /home/ppp/.hushlogin
 ```
 
 Enable and restart xinetd, so the telnet server will be up.
@@ -113,19 +113,19 @@ Here we assume your network card to Internet is eth0.
 
 First, enable IPv4 forwarding with the following command.
 ```
-sudo sh -c "echo 1 > /proc/sys/net/ipv4/ip_forward"
+$ sudo sh -c "echo 1 > /proc/sys/net/ipv4/ip_forward"
 ```
 
 Then enable NAT for your RPi.
 ```
-iptables -t nat -A POSTROUTING –o eth0 –s 192.168.100.0/24 –j MASQUERADE
+$ sudo iptables -t nat -A POSTROUTING -o eth0 -s 192.168.100.0/24 -j MASQUERADE
 ```
 
 # Finally, Set up tcpser for modem emulation
 
 Build tcpser, then run it with the following command:
 ```
-sudo tcpser -s 115200 -d /dev/ttyUSB0 -l4 -n "30624700=127.0.0.1:4074"
+$ sudo tcpser -s 115200 -d /dev/ttyUSB0 -l4 -n "30624700=127.0.0.1:4074"
 ```
 
 `-s 115200` - Connection speed, up to 921600bps.
