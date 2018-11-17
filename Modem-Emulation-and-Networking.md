@@ -1,15 +1,19 @@
 
 You'll need the following stuff.
+- Raspberry Pi running WoA
+> MiniUART is now useable on WoA, you can get the drivers (pi_miniuart.sys) in this repo.
 - a Linux system with Internet connection
 - tcpser for modem emulation, you can use my fork of it (Support up to 921600bps)
 - pppd PPP daemon
 - telnetd and xinetd for Telnet services
 - an USB to TTL adapter
-- Raspberry Pi running WoA
+> These adapters are known to work:\
+> CH340 series: Up to 460800bps\
+> CP2102: Up to 921600bps\
+> Since MiniUART on the RPi side supports up to 921600bps, there is no point to go faster than that.\
+> Of course, when PL011 UART is free, we can try to get even faster.
 
-MiniUART is now useable on WoA, you can get the drivers (pi_miniuart.sys) in this repo.
-
-**Test the connection between RPi and your Linux box first!**
+**Test the connection between RPi and your Linux box first!**\
 You can use tools like putty on each end. (ARM64 putty build is available on XDA)
 
 The following instructions is based on [the PiModem Project](http://podsix.org/articles/pimodem/).
@@ -24,8 +28,7 @@ $ sudo chmod a+s /usr/sbin/pppd
 
 2.Configure pppd by editing the following files:
 
-Here your Linux box will be 192.168.100.1, and RPi will be 192.168.100.2.
-
+Here your Linux box will be 192.168.100.1, and RPi will be 192.168.100.2.\
 And we assume your DNS is 192.168.1.1.
 
 **/etc/ppp/options**
@@ -62,10 +65,8 @@ noipx
 
 3.Configure a telnet server for PPP-over-telnet
 
-Here we'll create a special user ppp, and replace its shell with pppd. 
-
-And we'll configure telnetd so that when we telnet to the service, it will automatically log in as ppp.
-
+Here we'll create a special user ppp, and replace its shell with pppd. \
+And we'll configure telnetd so that when we telnet to the service, it will automatically log in as ppp.\
 That way when we "dial into" the Linux box, pppd will start up smoothly for the rest of the things.
 
 Create **/etc/xinetd.d/pppd** for the telnet server.
@@ -157,7 +158,7 @@ To workaround, edit mdmgen.inf, look for the following lines:
 [Gen336Reg]
 HKR,, Properties, 1, 80,01,00,00, 00,00,00,00, 00,00,00,00, 00,00,00,00, 00,00,00,00, 10,01,00,00, 00,C2,01,00, 40,83,00,00
 ```
-Change the `00,C2,01,00` to `00,10,0e,00`, like this.
+Change the `00,C2,01,00` at the end to `00,10,0e,00`, like this.
 ```
 [Gen336Reg]
 HKR,, Properties, 1, 80,01,00,00, 00,00,00,00, 00,00,00,00, 00,00,00,00, 00,00,00,00, 10,01,00,00, 00,10,0e,00, 40,83,00,00
