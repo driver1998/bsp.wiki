@@ -167,3 +167,5 @@ Then remove and uninstall the modem.
 In this way, you can see there are higher speeds to select in the modem properties.
 
 ![Modem Properties](https://raw.githubusercontent.com/driver1998/bsp/master/images/modem_properties.png)
+
+Then go to dialup settings in rasphone, and change the speed over there, make sure these two speeds are identical.
