@@ -149,7 +149,7 @@ Click Properties in the RASPHONE window, then click Options in the opened dialog
 
 Then try to dial to your Linux box, if everything works, you should be connected to the Internet.
 
-# Going past 115200bps
+# Going Past 115200bps
 By default, the modem driver is limited to 115200bps. if you select anything higher than that, it'll still try to initialize the modem at 115200bps, then switch to a higher speed. And tcpser does not support this operation.
 
 To workaround, edit mdmgen.inf, look for the following lines:
@@ -162,7 +162,7 @@ Change the `00,C2,01,00` to `00,10,0e,00`, like this.
 [Gen336Reg]
 HKR,, Properties, 1, 80,01,00,00, 00,00,00,00, 00,00,00,00, 00,00,00,00, 00,00,00,00, 10,01,00,00, 00,10,0e,00, 40,83,00,00
 ```
-Then remove and uninstall the modem.
+Then remove and reinstall the modem.
 
 In this way, you can see there are higher speeds to select in the modem properties.
 
