@@ -1,3 +1,4 @@
+** With the MCCI USB driver and Ethernet drivers from Microchip, Ethernet should be working now, and this guide is no longer needed. **
 
 You'll need the following stuff.
 - Raspberry Pi running WoA
